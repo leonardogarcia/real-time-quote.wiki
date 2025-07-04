@@ -29,17 +29,21 @@ Faça requisições com curl, Postman ou outro cliente para endpoints como:
 ## # Requisitos
 
 1. Apresentar uma proposta de escalonamento para casos de oscilação de carga;
+
 -> API Serverless com AWS Lambda + API Gateway, pois permite escalar de forma automática sob demanda e evita a necessidade de gerenciar servidores ou clusters.
 
 2. Apresentar uma proposta de observabilidade;
+
 -> AWS CloudWatch Logs: Consigo registrar requisições, tempo de resposta, erros, timeout e dados da API externa.
 -> CloudWatch Alarms: Identificar Alta latência, falhas de conexão com OpenRouter e falhas de escrita no MongoDB.
 
 3. Justificar a escolha da solução de banco de dados;
+
 -> MongoDB Atlas: Banco NoSQL ideal para documentos JSON. Otimização na leitura e escrita de documentos. Flexibilidade de Schema. Foco em agilidade e escalabilidade horizontal. Possui integração nativa com AWS.
 
 4. Em caso de falha de alguma dependência, qual seria a estratégia para não impactar
 o cliente;
+
 -> MongoDB: se indisponível, salvar no SQS para persistência posterior com Lambda de reprocessamento;
 -> OpenRouter: Retry exponencial (até 3 tentativas) com axios-retry. Fallback para uma mensagem padrão. Salvar erro e entrada em DLQ (SQS) para retry posterior;
 -> Lambda timeout: Ajusta timeout com base na latência do OpenRouter.
